@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Al-Qur'an dan Hadits Tentang Ilmu | SMP Muhammadiyah 3 Kutorejo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (for Arabic script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.2;
+        }
+        /* Smooth transitions for tab switching */
+        .tab-panel {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom range slider styling */
+        input[type="range"] {
+            accent-color: #059669;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-amber-400 text-emerald-900 rounded-xl flex items-center justify-center font-bold shadow">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold leading-tight">Al-Qur'an & Hadits Tentang Ilmu</h1>
+                    <p class="text-[11px] text-emerald-200">SMP Muhammadiyah 3 Kutorejo • Kelas VII / Fase D</p>
+                </div>
+            </div>
+            <!-- Desktop/Mobile Nav Tabs (Hidden on Home view, shown during learning) -->
+            <nav id="mainNav" class="hidden flex items-center gap-1 sm:gap-2 overflow-x-auto py-1">
+                <button onclick="switchTab('beranda')" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-emerald-700" data-tab="beranda">Beranda</button>
+                <button onclick="switchTab('tartil')" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-emerald-700" data-tab="tartil">1. Tartil & Mufradat</button>
+                <button onclick="switchTab('simulasi')" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-emerald-700" data-tab="simulasi">2. Simulasi Ilmu</button>
+                <button onclick="switchTab('kuis')" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-emerald-700" data-tab="kuis">3. Kuis & Asesmen</button>
+                <button onclick="switchTab('refleksi')" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-emerald-700" data-tab="refleksi">4. Muhasabah</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Custom Toast Notification Box (Replaces alert) -->
+        <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 max-w-sm border border-emerald-500/40">
+            <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            <span id="toastMessage" class="text-sm">Pesan notifikasi</span>
+        </div>
+
+        <!-- ==================== TAB 0: BERANDA / LANDING ==================== -->
+        <section id="tab-beranda" class="tab-panel space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full text-xs font-semibold mb-4">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Modul Ajar Pembelajaran Mendalam • Tahun 2026/2027
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Bab 1: Al-Qur'an dan Hadits Tentang Ilmu
+                    </h2>
+                    <p class="text-emerald-100 text-sm sm:text-base mb-6 leading-relaxed">
+                        Media pembelajaran interaktif Pendidikan Agama Islam dan Budi Pekerti (Al-Islam) untuk membiasakan bacaan tartil, memahami kandungan ayat/hadis, dan menumbuhkan semangat menuntut ilmu dalam kehidupan sehari-hari.
+                    </p>
+
+                    <!-- Identity Cards (Mandatory: Guru & Sekolah) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                            <p class="text-[11px] uppercase tracking-wider text-emerald-200">Satuan Pendidikan</p>
+                            <p class="font-bold text-sm mt-0.5">SMP Muhammadiyah 3 Kutorejo</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                            <p class="text-[11px] uppercase tracking-wider text-emerald-200">Guru Penyusun</p>
+                            <p class="font-bold text-sm mt-0.5">MOH JAMIL, S.Pd.</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                            <p class="text-[11px] uppercase tracking-wider text-emerald-200">Mata Pelajaran</p>
+                            <p class="font-bold text-sm mt-0.5">PAI & Budi Pekerti (Al-Islam)</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+                            <p class="text-[11px] uppercase tracking-wider text-emerald-200">Kelas / Fase / Semester</p>
+                            <p class="font-bold text-sm mt-0.5">Kelas VII / Fase D / Ganjil</p>
+                        </div>
+                    </div>
+
+                    <button onclick="startLearning()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-emerald-950 font-bold px-6 py-3.5 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5">
+                        <span>Mulai Eksplorasi Belajar</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <!-- Decorative background icon -->
+                <i data-lucide="book-open" class="hidden md:block absolute -right-8 -bottom-10 w-64 h-64 text-white/5 rotate-12 pointer-events-none"></i>
+            </div>
+
+            <!-- Tujuan Pembelajaran & Pertanyaan Pemantik -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Tujuan Pembelajaran (TP)</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">1.1</span>
+                            <span>Peserta didik mampu membaca dengan <strong>tartil</strong> ayat Al-Qur’an dan hadis tentang ilmu.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">1.2</span>
+                            <span>Peserta didik mampu menjelaskan <strong>kandungan</strong> ayat dan hadis tentang ilmu serta mengaitkannya dengan kehidupan sehari-hari.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">1.3</span>
+                            <span>Peserta didik mampu menumbuhkan <strong>semangat menuntut ilmu</strong> sebagai implementasi ajaran Al-Qur’an dan Hadis.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl p-6 shadow-sm border border-amber-200">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="p-2 bg-amber-200 text-amber-800 rounded-xl">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Pertanyaan Pemantik & Petunjuk</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-700 mb-4">
+                        <blockquote class="border-l-4 border-amber-500 pl-3 italic text-slate-800">
+                            "Apa yang biasanya kalian lakukan saat menghadapi kesulitan dalam belajar?"
+                        </blockquote>
+                        <blockquote class="border-l-4 border-amber-500 pl-3 italic text-slate-800">
+                            "Siapa yang pernah berusaha keras belajar meski mengalami kesulitan? Apa yang membuat kalian berhasil?"
+                        </blockquote>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-white/70 rounded-xl p-3 border border-amber-200/70">
+                        <strong>Petunjuk Penggunaan:</strong> Gunakan menu navigasi di atas untuk mempelajari <em>Tartil & Mufradat</em>, mencoba <em>Simulasi Dampak Menuntut Ilmu</em>, mengerjakan <em>Kuis</em>, dan menulis <em>Muhasabah Diri</em>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 1: TARTIL & MUFRADAT ==================== -->
+        <section id="tab-tartil" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. Eksplorasi Bacaan Tartil & Mufradat</h2>
+                    <p class="text-sm text-slate-600">Pilih ayat atau hadis di bawah ini, lalu klik tombol untuk menampilkan tajwid & arti per kata (mufradat).</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="selectDalil('mujadilah')" id="btn-mujadilah" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition">Q.S. Al-Mujadilah: 11</button>
+                    <button onclick="selectDalil('thaha')" id="btn-thaha" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Q.S. Thaha: 114</button>
+                    <button onclick="selectDalil('hadis')" id="btn-hadis" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Hadis Ilmu</button>
+                </div>
+            </div>
+
+            <!-- Dalil Display Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <span id="dalilTag" class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Al-Qur'an</span>
+                        <h3 id="dalilTitle" class="text-lg font-bold text-slate-900 mt-2">Q.S. Al-Mujadilah (58): 11</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleDalilOption('harakat')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5">
+                            <i data-lucide="type" class="w-3.5 h-3.5"></i> Tampilkan Tajwid
+                        </button>
+                        <button onclick="toggleDalilOption('terjemah')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5">
+                            <i data-lucide="languages" class="w-3.5 h-3.5"></i> Sembunyikan Arti
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Arabic Text -->
+                <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-6 text-center">
+                    <p id="dalilArabic" class="arabic-text text-2xl sm:text-4xl text-emerald-950 font-bold tracking-wide"></p>
+                </div>
+
+                <!-- Translation -->
+                <div id="terjemahBox" class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Terjemahan</p>
+                    <p id="dalilTranslation" class="text-sm sm:text-base text-slate-800 italic leading-relaxed"></p>
+                </div>
+
+                <!-- Tajwid Guide (Toggleable) -->
+                <div id="tajwidBox" class="hidden bg-amber-50 rounded-2xl p-4 border border-amber-200">
+                    <p class="text-xs font-bold text-amber-800 uppercase mb-2 flex items-center gap-1.5">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i> Panduan Bacaan Tartil & Tajwid
+                    </p>
+                    <ul id="dalilTajwid" class="text-sm text-amber-950 space-y-1.5 list-disc list-inside"></ul>
+                </div>
+
+                <!-- Interactive Mufradat Grid -->
+                <div>
+                    <p class="text-xs font-bold text-slate-500 uppercase mb-3 flex items-center gap-1.5">
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-emerald-600"></i> Klik Kartu Mufradat untuk Melihat Artinya
+                    </p>
+                    <div id="mufradatGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="switchTab('simulasi')" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-5 py-2.5 rounded-xl shadow transition">
+                    <span>Lanjut ke Simulasi Ilmu</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: SIMULASI INTERAKTIF ==================== -->
+        <section id="tab-simulasi" class="tab-panel hidden space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. Laboratorium Simulasi: Semangat Menuntut Ilmu</h2>
+                <p class="text-sm text-slate-600">Atur variabel kebiasaan belajar di bawah ini dan amati bagaimana pengaruhnya terhadap <strong>Derajat Keilmuan & Kemudahan Jalan Hidup</strong> sesuai kandungan Q.S. Al-Mujadilah: 11 dan Hadis Nabi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Controls Panel -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2 border-b pb-3">
+                        <i data-lucide="sliders" class="w-5 h-5 text-emerald-600"></i> Variabel Kebiasaan Belajar
+                    </h3>
+
+                    <!-- Slider 1: Niat & Keikhlasan -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <label for="sliderNiat">Niat Ikhlas Karena Allah</label>
+                            <span id="valNiat" class="text-emerald-700 font-bold">50%</span>
+                        </div>
+                        <input id="sliderNiat" type="range" min="0" max="100" value="50" oninput="updateSimulation()" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
+                        <p class="text-[11px] text-slate-500 mt-1">Semakin ikhlas, ilmu semakin berkah dan menenteramkan hati.</p>
+                    </div>
+
+                    <!-- Slider 2: Ketekunan (Tartil & Latihan) -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <label for="sliderTekun">Ketekunan & Disiplin Belajar</label>
+                            <span id="valTekun" class="text-emerald-700 font-bold">50%</span>
+                        </div>
+                        <input id="sliderTekun" type="range" min="0" max="100" value="50" oninput="updateSimulation()" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
+                        <p class="text-[11px] text-slate-500 mt-1">Mencakup rutin membaca, mengulang pelajaran, dan tidak mudah menyerah.</p>
+                    </div>
+
+                    <!-- Slider 3: Adab & Kolaborasi -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <label for="sliderAdab">Adab & Peer Tutoring (Berbagi Ilmu)</label>
+                            <span id="valAdab" class="text-emerald-700 font-bold">50%</span>
+                        </div>
+                        <input id="sliderAdab" type="range" min="0" max="100" value="50" oninput="updateSimulation()" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
+                        <p class="text-[11px] text-slate-500 mt-1">Menghormati guru dan saling membantu teman yang kesulitan belajar.</p>
+                    </div>
+
+                    <!-- Slider 4: Doa (Q.S. Thaha: 114) -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <label for="sliderDoa">Doa "Rabbi Zidni 'Ilma"</label>
+                            <span id="valDoa" class="text-emerald-700 font-bold">50%</span>
+                        </div>
+                        <input id="sliderDoa" type="range" min="0" max="100" value="50" oninput="updateSimulation()" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
+                        <p class="text-[11px] text-slate-500 mt-1">Memohon tambahan ilmu yang bermanfaat kepada Allah SWT.</p>
+                    </div>
+
+                    <!-- Preset Scenarios -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <p class="text-xs font-semibold text-slate-500 uppercase mb-2">Coba Skenario Cepat:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setScenario(20, 25, 20, 15)" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3 py-1.5 rounded-lg font-medium transition">Malas & Mudah Menyerah</button>
+                            <button onclick="setScenario(85, 85, 90, 90)" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg font-medium transition">Pelajar Teladan</button>
+                            <button onclick="setScenario(95, 30, 80, 90)" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg font-medium transition">Niat Kuat, Kurang Tekun</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization Panel -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i> Visualisasi Dampak Pembelajaran
+                            </h3>
+                            <span id="simBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Berkembang</span>
+                        </div>
+
+                        <!-- Progress Meters -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <p class="text-xs text-slate-500 font-semibold uppercase mb-1">Potensi Pemahaman Ilmu</p>
+                                <div class="flex items-end gap-2">
+                                    <span id="scorePemahaman" class="text-3xl font-extrabold text-emerald-700">50</span>
+                                    <span class="text-sm text-slate-500 mb-1">/ 100</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-3 mt-2 overflow-hidden">
+                                    <div id="barPemahaman" class="bg-emerald-600 h-3 rounded-full transition-all duration-300" style="width: 50%"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <p class="text-xs text-slate-500 font-semibold uppercase mb-1">Keberkahan & Akhlak</p>
+                                <div class="flex items-end gap-2">
+                                    <span id="scoreBerkah" class="text-3xl font-extrabold text-amber-600">50</span>
+                                    <span class="text-sm text-slate-500 mb-1">/ 100</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-3 mt-2 overflow-hidden">
+                                    <div id="barBerkah" class="bg-amber-500 h-3 rounded-full transition-all duration-300" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Visual Metaphor (Tree of Knowledge SVG) -->
+                        <div class="bg-gradient-to-b from-sky-50 to-emerald-50 rounded-2xl p-6 border border-emerald-100 flex flex-col items-center text-center mb-4">
+                            <div id="visualIcon" class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3 transition-all duration-500 shadow-inner">
+                                <i data-lucide="sprout" class="w-10 h-10"></i>
+                            </div>
+                            <h4 id="simTitle" class="font-bold text-lg text-slate-900">Tunas Ilmu Sedang Tumbuh</h4>
+                            <p id="simFeedback" class="text-sm text-slate-700 max-w-lg mt-1.5 leading-relaxed">
+                                Semangat belajarmu sudah ada, tetapi masih perlu ditingkatkan agar pemahaman dan keberkahan ilmu semakin kuat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <strong>Catatan Edukatif:</strong> Simulasi ini adalah model pembelajaran sederhana untuk membantumu melihat hubungan sebab-akibat antara niat, ikhtiar, adab, dan doa dalam Islam.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: KUIS & ASESMEN ==================== -->
+        <section id="tab-kuis" class="tab-panel hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">3. Kuis Formatif: Uji Pemahaman</h2>
+                    <p class="text-sm text-slate-600">Jawab pertanyaan berikut berdasarkan kandungan Al-Qur'an dan Hadis yang telah dipelajari.</p>
+                </div>
+                <span id="quizScoreBadge" class="bg-emerald-100 text-emerald-800 font-bold text-sm px-4 py-1.5 rounded-full">Skor: 0 / 4</span>
+            </div>
+
+            <div id="quizContainer" class="space-y-4"></div>
+
+            <div class="flex justify-center pt-2">
+                <button onclick="resetQuiz()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-xl text-sm transition flex items-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Kuis
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: MUHASABAH & REFLEKSI ==================== -->
+        <section id="tab-refleksi" class="tab-panel hidden space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4. Muhasabah & Komitmen Diri (Pertemuan 3)</h2>
+                <p class="text-sm text-slate-600">Refleksikan kebiasaan menuntut ilmumu minggu ini dan tuliskan satu komitmen nyata untuk diperbaiki.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <!-- Self-Assessment Checklist -->
+                <div>
+                    <h3 class="font-bold text-slate-900 mb-3">Ceklis Sikap Semangat Menuntut Ilmu</h3>
+                    <div class="space-y-3" id="checklistContainer"></div>
+                </div>
+
+                <!-- Written Commitment -->
+                <div class="pt-4 border-t border-slate-100">
+                    <label for="komitmenInput" class="block font-bold text-slate-900 mb-2">
+                        Satu Perilaku Spesifik yang Akan Saya Perbaiki Minggu Ini:
+                    </label>
+                    <textarea id="komitmenInput" rows="3" placeholder="Contoh: Saya akan mengulang bacaan Q.S. Al-Mujadilah ayat 11 dengan tartil selama 10 menit setiap selesai salat Maghrib..." class="w-full rounded-2xl border border-slate-300 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+                    <div class="flex flex-wrap gap-3 mt-4">
+                        <button onclick="saveCommitment()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Simpan Komitmen
+                        </button>
+                        <button onclick="copyCommitment()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin untuk Dikumpulkan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Saved Result Preview -->
+                <div id="savedCommitmentBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-emerald-800 uppercase mb-1">Komitmen Tersimpan (Lokal di Perangkatmu)</p>
+                    <p id="savedCommitmentText" class="text-sm text-emerald-950 font-medium italic"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-5 px-4 text-center text-xs text-slate-500">
+        <p class="font-semibold text-slate-700">SMP Muhammadiyah 3 Kutorejo • Modul Ajar PAI & Budi Pekerti (Al-Islam) Kelas VII</p>
+        <p class="mt-1">Penyusun: MOH JAMIL, S.Pd. | Kepala Sekolah: NUR LATIFAH, S.Sos | Mojokerto, 13 Juli 2026</p>
+    </footer>
+
+    <script>
+        // ==================== DATA DARI MODUL AJAR ====================
+        const dalilData = {
+            mujadilah: {
+                tag: "Al-Qur'an • Fokus TP 1.1 & 1.2",
+                title: "Q.S. Al-Mujadilah (58): 11",
+                arabic: "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ",
+                translation: "\"...Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu pengetahuan beberapa derajat.\"",
+                tajwid: [
+                    "<strong>آمَنُوا (Āmanū):</strong> Mad Badal (dibaca panjang 2 harakat).",
+                    "<strong>مِنْكُمْ (Minkum):</strong> Ikhfa' Haqiqi (nun sukun bertemu kaf, dibaca samar).",
+                    "<strong>الْعِلْمَ (Al-'ilma):</strong> Alif Lam Qamariyah (lam dibaca jelas).",
+                    "<strong>دَرَجَاتٍ (Darajāt):</strong> Mad Asli pada huruf jim dan tanwin kasrah di akhir (waqaf dibaca sukun: darajāt)."
+                ],
+                mufradat: [
+                    { arab: "يَرْفَعِ اللَّهُ", arti: "Allah akan meninggikan" },
+                    { arab: "الَّذِينَ آمَنُوا", arti: "orang-orang yang beriman" },
+                    { arab: "وَالَّذِينَ أُوتُوا الْعِلْمَ", arti: "dan orang-orang yang diberi ilmu" },
+                    { arab: "دَرَجَاتٍ", arti: "beberapa derajat" }
+                ]
+            },
+            thaha: {
+                tag: "Al-Qur'an • Doa Menuntut Ilmu",
+                title: "Q.S. Thaha (20): 114",
+                arabic: "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
+                translation: "\"...dan katakanlah: 'Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan.'\"",
+                tajwid: [
+                    "<strong>وَقُلْ رَبِّ (Waqur-rabbi):</strong> Idgham Mutamatsilain / Mutaqaribain (lam sukun melebur ke ra').",
+                    "<strong>زِدْنِي (Zidnī):</strong> Qalqalah Sughra pada huruf dal sukun (memantul ringan).",
+                    "<strong>عِلْمًا ('Ilmā):</strong> Mad 'Iwadh saat waqaf (fathatain dibaca panjang 2 harakat)."
+                ],
+                mufradat: [
+                    { arab: "وَقُلْ", arti: "dan katakanlah" },
+                    { arab: "رَبِّ", arti: "Ya Tuhanku" },
+                    { arab: "زِدْنِي", arti: "tambahkanlah kepadaku" },
+                    { arab: "عِلْمًا", arti: "ilmu pengetahuan" }
+                ]
+            },
+            hadis: {
+                tag: "Hadis Nabi • Keutamaan Ilmu",
+                title: "Hadis Riwayat Muslim tentang Jalan Menuju Surga",
+                arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+                translation: "\"Barangsiapa menempuh suatu jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.\" (H.R. Muslim)",
+                tajwid: [
+                    "Bacalah dengan tempo sedang (tartil) dan perhatikan panjang-pendek huruf.",
+                    "<strong>مَنْ سَلَكَ (Man salaka):</strong> Nun sukun bertemu sin dibaca samar (Ikhfa').",
+                    "<strong>إِلَى الْجَنَّةِ (Ilal-jannah):</strong> Alif lam Qamariyah pada kata al-jannah."
+                ],
+                mufradat: [
+                    { arab: "مَنْ سَلَكَ", arti: "barangsiapa menempuh" },
+                    { arab: "طَرِيقًا", arti: "suatu jalan" },
+                    { arab: "يَلْتَمِسُ عِلْمًا", arti: "mencari ilmu" },
+                    { arab: "سَهَّلَ اللَّهُ", arti: "Allah akan memudahkan" },
+                    { arab: "إِلَى الْجَنَّةِ", arti: "menuju surga" }
+                ]
+            }
+        };
+
+        const quizQuestions = [
+            {
+                q: "Menurut Q.S. Al-Mujadilah ayat 11, dua golongan yang akan ditinggikan derajatnya oleh Allah SWT adalah...",
+                options: [
+                    "Orang yang kaya dan berkuasa",
+                    "Orang yang beriman dan berilmu",
+                    "Orang yang kuat dan pemberani",
+                    "Orang yang terkenal dan rupawan"
+                ],
+                answer: 1,
+                explain: "Allah meninggikan derajat orang yang beriman (alladzīna āmanū) dan orang yang diberi ilmu (alladzīna ūtul 'ilma)."
+            },
+            {
+                q: "Doa memohon tambahan ilmu dalam Q.S. Thaha ayat 114 berbunyi...",
+                options: [
+                    "Rabbi zidnī 'ilmā",
+                    "Rabbighfirlī wa liwālidayya",
+                    "Rabbanā ātinā fid-dunyā hasanah",
+                    "Alhamdulillāhi rabbil 'ālamīn"
+                ],
+                answer: 0,
+                explain: "'Rabbi zidnī 'ilmā' artinya: Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan."
+            },
+            {
+                q: "Dalam hadis riwayat Muslim, apa balasan bagi orang yang menempuh jalan untuk mencari ilmu?",
+                options: [
+                    "Langsung menjadi kaya raya",
+                    "Dimudahkan baginya jalan menuju surga",
+                    "Tidak akan pernah mengalami kesulitan",
+                    "Dibebaskan dari kewajiban salat"
+                ],
+                answer: 1,
+                explain: "Rasulullah SAW menegaskan bahwa Allah akan memudahkan jalan menuju surga bagi penuntut ilmu."
+            },
+            {
+                q: "Contoh sikap meneladani semangat menuntut ilmu di sekolah (SMP Muhammadiyah 3 Kutorejo) adalah...",
+                options: [
+                    "Menyontek saat ulangan agar nilai tinggi",
+                    "Menghindari diskusi kelompok",
+                    "Aktif bertanya, belajar tartil, dan membantu teman (peer tutoring)",
+                    "Hanya belajar jika akan ada ujian saja"
+                ],
+                answer: 2,
+                explain: "Semangat menuntut ilmu diwujudkan melalui ketekunan, adab, serta kolaborasi saling membimbing teman."
+            }
+        ];
+
+        const checklistItems = [
+            "Saya berusaha membaca Al-Qur'an dengan tartil setiap hari.",
+            "Saya tidak mudah menyerah saat menghadapi pelajaran yang sulit.",
+            "Saya menghormati guru dan mendengarkan penjelasan dengan baik.",
+            "Saya mau berbagi ilmu atau membantu teman yang kesulitan belajar."
+        ];
+
+        // ==================== STATE ====================
+        let currentDalil = 'mujadilah';
+        let showTajwid = false;
+        let showTranslation = true;
+        let quizScore = 0;
+        let answeredQuestions = {};
+
+        // ==================== UTILITY ====================
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        function startLearning() {
+            document.getElementById('mainNav').classList.remove('hidden');
+            switchTab('tartil');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Show nav bar whenever leaving beranda
+            const nav = document.getElementById('mainNav');
+            if (tabId === 'beranda') {
+                nav.classList.add('hidden');
+            } else {
+                nav.classList.remove('hidden');
+            }
+
+            // Update active button style
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-amber-400', 'text-emerald-950', 'font-bold');
+                    btn.classList.remove('hover:bg-emerald-700');
+                } else {
+                    btn.classList.remove('bg-amber-400', 'text-emerald-950', 'font-bold');
+                    btn.classList.add('hover:bg-emerald-700');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== TAB 1: TARTIL & MUFRADAT ====================
+        function selectDalil(key) {
+            currentDalil = key;
+            ['mujadilah', 'thaha', 'hadis'].forEach(k => {
+                const btn = document.getElementById('btn-' + k);
+                if (k === key) {
+                    btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition";
+                }
+            });
+
+            const item = dalilData[key];
+            document.getElementById('dalilTag').textContent = item.tag;
+            document.getElementById('dalilTitle').textContent = item.title;
+            document.getElementById('dalilArabic').textContent = item.arabic;
+            document.getElementById('dalilTranslation').textContent = item.translation;
+
+            const tajwidList = document.getElementById('dalilTajwid');
+            tajwidList.innerHTML = item.tajwid.map(t => `<li>${t}</li>`).join('');
+
+            const grid = document.getElementById('mufradatGrid');
+            grid.innerHTML = item.mufradat.map((m, idx) => `
+                <button onclick="revealMufradat(this, '${m.arti.replace(/'/g, "\\'")}')" 
+                        class="bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-2xl p-3 text-center transition group">
+                    <p class="arabic-text text-xl text-emerald-900 font-bold mb-1">${m.arab}</p>
+                    <p class="mufradat-arti text-xs text-slate-400 group-hover:text-emerald-700 font-medium">Klik untuk arti</p>
+                </button>
+            `).join('');
+        }
+
+        function revealMufradat(el, arti) {
+            const label = el.querySelector('.mufradat-arti');
+            label.textContent = arti;
+            label.classList.remove('text-slate-400');
+            label.classList.add('text-emerald-800', 'font-bold');
+            el.classList.add('bg-emerald-50', 'border-emerald-400');
+        }
+
+        function toggleDalilOption(type) {
+            if (type === 'harakat') {
+                showTajwid = !showTajwid;
+                document.getElementById('tajwidBox').classList.toggle('hidden', !showTajwid);
+            } else if (type === 'terjemah') {
+                showTranslation = !showTranslation;
+                document.getElementById('terjemahBox').classList.toggle('hidden', !showTranslation);
+            }
+        }
+
+        // ==================== TAB 2: SIMULASI ====================
+        function setScenario(niat, tekun, adab, doa) {
+            document.getElementById('sliderNiat').value = niat;
+            document.getElementById('sliderTekun').value = tekun;
+            document.getElementById('sliderAdab').value = adab;
+            document.getElementById('sliderDoa').value = doa;
+            updateSimulation();
+            showToast('Skenario belajar diterapkan!');
+        }
+
+        function updateSimulation() {
+            const niat = parseInt(document.getElementById('sliderNiat').value);
+            const tekun = parseInt(document.getElementById('sliderTekun').value);
+            const adab = parseInt(document.getElementById('sliderAdab').value);
+            const doa = parseInt(document.getElementById('sliderDoa').value);
+
+            document.getElementById('valNiat').textContent = niat + '%';
+            document.getElementById('valTekun').textContent = tekun + '%';
+            document.getElementById('valAdab').textContent = adab + '%';
+            document.getElementById('valDoa').textContent = doa + '%';
+
+            const pemahaman = Math.round((tekun * 0.55) + (adab * 0.25) + (niat * 0.1) + (doa * 0.1));
+            const berkah = Math.round((niat * 0.35) + (adab * 0.3) + (doa * 0.25) + (tekun * 0.1));
+            const avg = Math.round((pemahaman + berkah) / 2);
+
+            document.getElementById('scorePemahaman').textContent = pemahaman;
+            document.getElementById('barPemahaman').style.width = pemahaman + '%';
+
+            document.getElementById('scoreBerkah').textContent = berkah;
+            document.getElementById('barBerkah').style.width = berkah + '%';
+
+            const badge = document.getElementById('simBadge');
+            const title = document.getElementById('simTitle');
+            const feedback = document.getElementById('simFeedback');
+            const iconBox = document.getElementById('visualIcon');
+
+            if (avg >= 78) {
+                badge.textContent = "Sangat Baik • Unggul";
+                badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+                title.textContent = "Pohon Ilmu Berbuah Lebat!";
+                feedback.textContent = "Luar biasa! Niat yang ikhlas, ketekunan, adab baik, dan doa 'Rabbi zidni 'ilma' bersatu. Sesuai Q.S. Al-Mujadilah: 11, ini adalah jalan menuju derajat yang mulia dan kemudahan menuju surga.";
+                iconBox.className = "w-20 h-20 rounded-full bg-emerald-600 text-white flex items-center justify-center mb-3 transition-all duration-500 shadow-lg";
+                iconBox.innerHTML = '<i data-lucide="award" class="w-10 h-10"></i>';
+            } else if (avg >= 45) {
+                badge.textContent = "Berkembang";
+                badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800";
+                title.textContent = "Tunas Ilmu Sedang Tumbuh";
+                feedback.textContent = "Semangat belajarmu sudah ada. Coba perhatikan variabel yang masih rendah—apakah kamu sudah cukup tekun berlatih atau menjaga doa dan adab kepada guru?";
+                iconBox.className = "w-20 h-20 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-3 transition-all duration-500 shadow-inner";
+                iconBox.innerHTML = '<i data-lucide="sprout" class="w-10 h-10"></i>';
+            } else {
+                badge.textContent = "Perlu Pendampingan";
+                badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800";
+                title.textContent = "Benih Ilmu Belum Disiram";
+                feedback.textContent = "Jangan biarkan rasa malas menghalangimu. Mulailah dari langkah kecil: perbaiki niat, ulangi bacaan sedikit demi sedikit, dan ajak teman belajar bersama (peer tutoring).";
+                iconBox.className = "w-20 h-20 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-3 transition-all duration-500 shadow-inner";
+                iconBox.innerHTML = '<i data-lucide="alert-circle" class="w-10 h-10"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== TAB 3: KUIS ====================
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                    <p class="font-bold text-slate-900 text-sm sm:text-base mb-4">${qIdx + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="answerQuiz(${qIdx}, ${oIdx}, this)" 
+                                    id="q-${qIdx}-opt-${oIdx}"
+                                    class="q-opt-${qIdx} text-left text-xs sm:text-sm p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition font-medium text-slate-700">
+                                ${String.fromCharCode(65 + oIdx)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-explain-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qIdx, oIdx, btn) {
+            if (answeredQuestions[qIdx]) return;
+            answeredQuestions[qIdx] = true;
+
+            const correct = quizQuestions[qIdx].answer;
+            const explainBox = document.getElementById(`q-explain-${qIdx}`);
+            document.querySelectorAll(`.q-opt-${qIdx}`).forEach(b => b.disabled = true);
+
+            if (oIdx === correct) {
+                quizScore++;
+                btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                explainBox.className = "mt-3 p-3 rounded-xl text-xs sm:text-sm bg-emerald-50 text-emerald-900 border border-emerald-200";
+                explainBox.innerHTML = `<strong>Benar!</strong> ${quizQuestions[qIdx].explain}`;
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                const rightBtn = document.getElementById(`q-${qIdx}-opt-${correct}`);
+                rightBtn.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'font-bold');
+                explainBox.className = "mt-3 p-3 rounded-xl text-xs sm:text-sm bg-amber-50 text-amber-900 border border-amber-200";
+                explainBox.innerHTML = `<strong>Kurang tepat.</strong> ${quizQuestions[qIdx].explain}`;
+            }
+
+            document.getElementById('quizScoreBadge').textContent = `Skor: ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            answeredQuestions = {};
+            document.getElementById('quizScoreBadge').textContent = `Skor: 0 / ${quizQuestions.length}`;
+            renderQuiz();
+            showToast('Kuis direset, silakan coba lagi!');
+        }
+
+        // ==================== TAB 4: MUHASABAH ====================
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            container.innerHTML = checklistItems.map((text, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <span class="text-sm text-slate-800 font-medium">${text}</span>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="setCheck(this, 'Sudah')" class="check-btn-${idx} text-xs px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-emerald-50">Sudah</button>
+                        <button onclick="setCheck(this, 'Kadang')" class="check-btn-${idx} text-xs px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-amber-50">Kadang</button>
+                        <button onclick="setCheck(this, 'Belum')" class="check-btn-${idx} text-xs px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-red-50">Belum</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setCheck(btn, status) {
+            const group = btn.parentElement.querySelectorAll('button');
+            group.forEach(b => b.className = "text-xs px-3 py-1 rounded-lg border border-slate-300 bg-white text-slate-700");
+            if (status === 'Sudah') btn.className = "text-xs px-3 py-1 rounded-lg border border-emerald-600 bg-emerald-600 text-white font-bold";
+            if (status === 'Kadang') btn.className = "text-xs px-3 py-1 rounded-lg border border-amber-500 bg-amber-500 text-white font-bold";
+            if (status === 'Belum') btn.className = "text-xs px-3 py-1 rounded-lg border border-red-500 bg-red-500 text-white font-bold";
+        }
+
+        function saveCommitment() {
+            const text = document.getElementById('komitmenInput').value.trim();
+            if (!text) {
+                showToast('Tuliskan komitmenmu terlebih dahulu ya!');
+                return;
+            }
+            document.getElementById('savedCommitmentText').textContent = `"${text}"`;
+            document.getElementById('savedCommitmentBox').classList.remove('hidden');
+            try {
+                localStorage.setItem('komitmen_ilmu_k7', text);
+            } catch (e) {}
+            showToast('Alhamdulillah, komitmen berhasil disimpan!');
+        }
+
+        function copyCommitment() {
+            const text = document.getElementById('komitmenInput').value.trim();
+            if (!text) {
+                showToast('Tidak ada teks komitmen untuk disalin.');
+                return;
+            }
+            const temp = document.createElement('textarea');
+            temp.value = `Komitmen Semangat Menuntut Ilmu (Kelas VII - SMP Muhammadiyah 3 Kutorejo):\n"${text}"`;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Komitmen disalin! Siap ditempel ke WhatsApp/Classroom.');
+        }
+
+        // ==================== INIT ====================
+        window.onload = function() {
+            lucide.createIcons();
+            selectDalil('mujadilah');
+            updateSimulation();
+            renderQuiz();
+            renderChecklist();
+
+            try {
+                const saved = localStorage.getItem('komitmen_ilmu_k7');
+                if (saved) {
+                    document.getElementById('komitmenInput').value = saved;
+                    document.getElementById('savedCommitmentText').textContent = `"${saved}"`;
+                    document.getElementById('savedCommitmentBox').classList.remove('hidden');
+                }
+            } catch (e) {}
+        };
+    </script>
+</body>
+</html>
